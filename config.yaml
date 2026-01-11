@@ -1,0 +1,58 @@
+ssh:
+  host:
+  port:
+  username: "root"
+  # password: ""
+  # key_file: "~/.ssh/id_rsa"
+
+containers:
+  - name: "amnezia-awg"
+    type: "wireguard"
+    ports:
+      - port: 443
+        protocol: "udp"
+  - name: "amnezia-shadowsocks"
+    type: "shadowsocks"
+    ports:
+      - port: 1033
+        protocol: "tcp"
+      - port: 1033
+        protocol: "udp"
+  - name: "amnezia-xray"
+    type: "vless"
+    ports:
+    - port: 443
+      protocol: "tcp"
+
+network_interfaces:
+  - name: "amn0"
+  - name: "ens3"
+
+monitoring:
+  check_interval: 60
+  throughput_interval: 120
+  health_check_interval: 300
+  
+thresholds:
+  min_throughput: 1024
+  throughput_check_duration: 300
+  
+  max_cpu_percent: 80.0
+  max_memory_percent: 90.0
+
+  max_latency_ms: 500
+  port_check_timeout: 5
+  
+  alert_cooldown: 600
+
+
+telegram:
+  bot_token:
+  chat_id:
+  
+logging:
+  level: "INFO"
+  file: "vpn_monitor.log"
+  max_size_mb: 10
+  backup_count: 5
+
